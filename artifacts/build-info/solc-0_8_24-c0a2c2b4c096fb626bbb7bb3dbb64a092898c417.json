@@ -1,0 +1,47 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_24-c0a2c2b4c096fb626bbb7bb3dbb64a092898c417",
+  "solcVersion": "0.8.24",
+  "solcLongVersion": "0.8.24+commit.e11b9ed9",
+  "userSourceNameMap": {
+    "contracts/DividendManager.sol": "project/contracts/DividendManager.sol",
+    "contracts/RealEstateToken.sol": "project/contracts/RealEstateToken.sol",
+    "contracts/Registry.sol": "project/contracts/Registry.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/DividendManager.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.24;\r\n\r\ncontract DividendManager {\r\n    struct Position { uint256 shares; }\r\n\r\n    // propertyId => totalShares\r\n    mapping(uint256 => uint256) public totalSharesByProperty;\r\n    // propertyId => token address\r\n    mapping(uint256 => address) public tokenByProperty;\r\n    // propertyId => (investor => position)\r\n    mapping(uint256 => mapping(address => Position)) public positions;\r\n\r\n    event PropertyRegistered(uint256 indexed propertyId, address indexed token, uint256 totalShares);\r\n    event PurchaseRecorded(address indexed buyer, uint256 indexed propertyId, uint256 shares);\r\n\r\n    // !!! must match what RealEstateToken calls\r\n    function registerProperty(uint256 propertyId, uint256 totalShares, address token) external {\r\n        require(token != address(0), \"bad token\");\r\n        require(totalShares > 0, \"bad shares\");\r\n        require(tokenByProperty[propertyId] == address(0), \"already registered\");\r\n        tokenByProperty[propertyId] = token;\r\n        totalSharesByProperty[propertyId] = totalShares;\r\n        emit PropertyRegistered(propertyId, token, totalShares);\r\n    }\r\n\r\n    // !!! must match what RealEstateToken calls\r\n    function recordPurchase(address buyer, uint256 propertyId, uint256 shares) external {\r\n        require(buyer != address(0), \"bad buyer\");\r\n        require(tokenByProperty[propertyId] == msg.sender, \"only token\");\r\n        require(shares > 0, \"shares=0\");\r\n        positions[propertyId][buyer].shares += shares;\r\n        emit PurchaseRecorded(buyer, propertyId, shares);\r\n    }\r\n}\r\n"
+      },
+      "project/contracts/RealEstateToken.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.24;\r\n\r\ninterface IDividendManager {\r\n    function registerProperty(uint256 propertyId, uint256 totalShares, address token) external;\r\n    function recordPurchase(address buyer, uint256 propertyId, uint256 shares) external;\r\n}\r\n\r\ncontract RealEstateToken {\r\n    struct Property {\r\n        string name;\r\n        string location;\r\n        uint256 price;         // wei per share\r\n        uint256 totalShares;\r\n        uint256 availableShares;\r\n    }\r\n\r\n    IDividendManager public dividendManager;\r\n    mapping(uint256 => Property) public properties;\r\n    uint256 public propertyCount;\r\n\r\n    event PropertyCreated(\r\n        uint256 indexed propertyId,\r\n        string name,\r\n        string location,\r\n        uint256 price,\r\n        uint256 totalShares\r\n    );\r\n\r\n    event SharesPurchased(\r\n        address indexed buyer,\r\n        uint256 indexed propertyId,\r\n        uint256 shares,\r\n        uint256 amountPaid\r\n    );\r\n\r\n    constructor(address _dividendManager) {\r\n        require(_dividendManager != address(0), \"Invalid dividend manager\");\r\n        dividendManager = IDividendManager(_dividendManager);\r\n    }\r\n\r\n    // matches your ABI\r\n    function createProperty(\r\n        string memory _name,\r\n        string memory _location,\r\n        uint256 _price,\r\n        uint256 _totalShares\r\n    ) external {\r\n        require(bytes(_name).length > 0, \"name\");\r\n        require(bytes(_location).length > 0, \"location\");\r\n        require(_price > 0, \"price\");\r\n        require(_totalShares > 0, \"shares\");\r\n\r\n        uint256 id = ++propertyCount;\r\n        properties[id] = Property({\r\n            name: _name,\r\n            location: _location,\r\n            price: _price,\r\n            totalShares: _totalShares,\r\n            availableShares: _totalShares\r\n        });\r\n\r\n        // exact signature the manager exposes\r\n        dividendManager.registerProperty(id, _totalShares, address(this));\r\n\r\n        emit PropertyCreated(id, _name, _location, _price, _totalShares);\r\n    }\r\n\r\n    // matches your ABI\r\n    function buyShares(uint256 _propertyId, uint256 _shares) external payable {\r\n        Property storage p = properties[_propertyId];\r\n        require(_shares > 0, \"shares=0\");\r\n        require(_shares <= p.availableShares, \"insufficient\");\r\n        uint256 cost = p.price * _shares;\r\n        require(msg.value == cost, \"incorrect ETH sent\");\r\n\r\n        p.availableShares -= _shares;\r\n\r\n        // exact signature the manager exposes\r\n        dividendManager.recordPurchase(msg.sender, _propertyId, _shares);\r\n\r\n        emit SharesPurchased(msg.sender, _propertyId, _shares, cost);\r\n    }\r\n\r\n    // optional view to match your artifact layout\r\n    function getPropertyDetails(uint256 _propertyId)\r\n        external\r\n        view\r\n        returns (string memory, string memory, uint256, uint256, uint256)\r\n    {\r\n        Property storage p = properties[_propertyId];\r\n        return (p.name, p.location, p.price, p.totalShares, p.availableShares);\r\n    }\r\n}\r\n"
+      },
+      "project/contracts/Registry.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.24;\r\n\r\n/// @title Simple address registry keyed by string names\r\ncontract Registry {\r\n    address public owner;\r\n    mapping(bytes32 => address) private addr;\r\n\r\n    event Set(string indexed name, address indexed value);\r\n\r\n    constructor() {\r\n        owner = msg.sender;\r\n    }\r\n\r\n    modifier onlyOwner() {\r\n        require(msg.sender == owner, \"not owner\");\r\n        _;\r\n    }\r\n\r\n    function _key(string memory name) internal pure returns (bytes32) {\r\n        return keccak256(bytes(name));\r\n    }\r\n\r\n    function set(string calldata name, address value) external onlyOwner {\r\n        addr[_key(name)] = value;\r\n        emit Set(name, value);\r\n    }\r\n\r\n    function batchSet(string[] calldata names, address[] calldata values) external onlyOwner {\r\n        require(names.length == values.length, \"len mismatch\");\r\n        for (uint256 i = 0; i < names.length; i++) {\r\n            addr[_key(names[i])] = values[i];\r\n            emit Set(names[i], values[i]);\r\n        }\r\n    }\r\n\r\n    function get(string calldata name) external view returns (address) {\r\n        return addr[_key(name)];\r\n    }\r\n}\r\n"
+      }
+    }
+  }
+}
