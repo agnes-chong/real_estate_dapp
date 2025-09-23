@@ -68,13 +68,26 @@ export default function Web3Provider({ children }) {
     }
   };
 
-  // disconnect = clear state
-  const disconnect = () => {
-    setProvider(null);
+// inside Web3Context
+const disconnect = async () => {
+  try {
+    if (window.ethereum?.request) {
+      await window.ethereum.request({
+        method: "wallet_revokePermissions",
+        params: [{ eth_accounts: {} }],
+      });
+    }
+  } catch (err) {
+    // Not fatal—some wallets don’t support revoke.
+    console.debug("Revoke failed or unsupported:", err);
+  } finally {
     setSigner(null);
-    setAccount("");
-    setChainId("");
-  };
+    setAccount(null);
+    setProvider(null);
+    // Optional: keep chainId so UI can still display the network pill
+    // or setChainId(null) if you want to fully reset.
+  }
+};
 
   // get balance helper
   const getBalance = async (addr) => {
@@ -83,23 +96,19 @@ export default function Web3Provider({ children }) {
   };
 
   // auto-update on change
-  useEffect(() => {
-    if (!window.ethereum) return;
+    useEffect(() => {
+      (async () => {
+        if (!window.ethereum) return;
+        const accs = await window.ethereum.request({ method: "eth_accounts" });
+        if (accs.length === 0) { setAccount(null); setSigner(null); return; }
+        const p = new ethers.BrowserProvider(window.ethereum);
+        const s = await p.getSigner();
+        const net = await p.getNetwork();
+        setProvider(p); setSigner(s);
+        setAccount(accs[0]); setChainId(Number(net.chainId));
+      })();
+    }, []);
 
-    const onAccountsChanged = (accs) => {
-      const a = accs?.[0] || "";
-      setAccount(a);
-      if (!a) disconnect();
-    };
-    const onChainChanged = (id) => setChainId(id);
-
-    window.ethereum.on?.("accountsChanged", onAccountsChanged);
-    window.ethereum.on?.("chainChanged", onChainChanged);
-    return () => {
-      window.ethereum.removeListener?.("accountsChanged", onAccountsChanged);
-      window.ethereum.removeListener?.("chainChanged", onChainChanged);
-    };
-  }, []);
 
   return (
     <Web3Ctx.Provider value={{ provider, signer, account, chainId, connect, disconnect, getBalance }}>

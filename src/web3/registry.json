@@ -1,0 +1,12 @@
+{
+  "1337": {
+    "DividendManager": "0xYOUR_DM_ADDR",
+    "RealEstateToken": "0xYOUR_RET_ADDR",
+    "Registry": "0xYOUR_REG_ADDR"
+  },
+  "5777": {
+    "DividendManager": "0xYOUR_DM_ADDR",
+    "RealEstateToken": "0xYOUR_RET_ADDR",
+    "Registry": "0xYOUR_REG_ADDR"
+  }
+}

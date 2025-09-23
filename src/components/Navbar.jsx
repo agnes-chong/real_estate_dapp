@@ -20,9 +20,8 @@ export default function Navbar() {
     { name: "Properties", path: "/properties" },
     { name: "My Portfolio", path: "/portfolio" },
     { name: "Trade", path: "/trade" },
-    { name: "Transaction History", path: "/transactions" },
+    { name: "Transaction History", path: "/transactions" }
   ];
-  if (isAdmin) navLinks.push({ name: "Admin Panel", path: "/admin" });
 
   const barBg = scrolled
     ? "bg-blue-50/95 backdrop-blur supports-[backdrop-filter]:bg-blue-50/80"

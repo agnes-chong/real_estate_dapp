@@ -1,0 +1,72 @@
+await token.createProperty("Asaba Logistics Park", "Asaba", ethers.parseEther("90"), 7500);
+// 12
+await token.createProperty("Epe Coastal Land", "Epe", ethers.parseEther("45"), 6000);
+// 11
+await token.createProperty("Abuja Garki Homes", "Abuja", ethers.parseEther("70"), 8000);
+// 10
+await token.createProperty("Yaba Tech Hub", "Yaba", ethers.parseEther("150"), 10000);
+// 9
+await token.createProperty("Ajah Mall", "Ajah", ethers.parseEther("180"), 13000);
+// 8
+await token.createProperty("Oniru Apartments", "Oniru", ethers.parseEther("140"), 12000);
+// 7
+await token.createProperty("Ikoyi Plot A", "Ikoyi", ethers.parseEther("80"), 7000);
+// 6
+await token.createProperty("Victoria Island Retail", "VI", ethers.parseEther("260"), 11000);
+// 5
+await token.createProperty("Lekki Phase 1 Duplex", "Lekki", ethers.parseEther("95"), 9000);
+// 4
+await token.createProperty("Eko Atlantic Offices", "Eko Atlantic", ethers.parseEther("500"), 20000);
+// 3
+await token.createProperty("Parkview Estate", "Parkview", ethers.parseEther("200"), 15000);
+// 2
+await token.createProperty("Banana Island Villa", "Banana Island", ethers.parseEther("120"), 10000);
+// 1
+// Assuming: const token = await ethers.getContractAt("RealEstateToken", tokenAddr);
+const token = await ethers.getContractAt("RealEstateToken", "0x0FFd0cE37E411Ad1Ee4a2DbEc2E07a5ED3e2CDFB", owner);
+const [owner] = await ethers.getSigners();
+await token.createProperty("Asaba Logistics Park", "Asaba", ethers.parseEther("90"), 7500);
+// 12
+await token.createProperty("Epe Coastal Land", "Epe", ethers.parseEther("45"), 6000);
+// 11
+await token.createProperty("Abuja Garki Homes", "Abuja", ethers.parseEther("70"), 8000);
+// 10
+await token.createProperty("Yaba Tech Hub", "Yaba", ethers.parseEther("150"), 10000);
+// 9
+await token.createProperty("Ajah Mall", "Ajah", ethers.parseEther("180"), 13000);
+// 8
+await token.createProperty("Oniru Apartments", "Oniru", ethers.parseEther("140"), 12000);
+// 7
+await token.createProperty("Ikoyi Plot A", "Ikoyi", ethers.parseEther("80"), 7000);
+// 6
+await token.createProperty("Victoria Island Retail", "VI", ethers.parseEther("260"), 11000);
+// 5
+await token.createProperty("Lekki Phase 1 Duplex", "Lekki", ethers.parseEther("95"), 9000);
+// 4
+await token.createProperty("Eko Atlantic Offices", "Eko Atlantic", ethers.parseEther("500"), 20000);
+// 3
+await token.createProperty("Parkview Estate", "Parkview", ethers.parseEther("200"), 15000);
+// 2
+await token.createProperty("Banana Island Villa", "Banana Island", ethers.parseEther("120"), 10000);
+// 1
+// Assuming: const token = await ethers.getContractAt("RealEstateToken", tokenAddr);
+);
+  "0x0FFd0cE37E411Ad1Ee4a2DbEc2E07a5ED3e2CDFB" // use your RealEstateToken address
+  "RealEstateToken",
+const token = await ethers.getContractAt(
+const [owner] = await ethers.getSigners();
+);
+  "0x0FFd0cE37E411Ad1Ee4a2DbEc2E07a5ED3e2CDFB" // use your RealEstateToken address
+  "RealEstateToken",
+const token = await ethers.getContractAt(
+const [owner] = await ethers.getSigners();
+(await ethers.getContractAt("RealEstateToken", "0x0FFd0cE37E411Ad1Ee4a2DbEc2E07a5ED3e2CDFB")).target
+Number(await token.propertyCount()); // should now be 3
+await (await token.createProperty("Eko Atlantic, Lagos",   "NG-LAG", ethers.parseEther("0.50"), 20000)).wait();
+await (await token.createProperty("Parkview Estate, Lagos", "NG-LAG", ethers.parseEther("0.20"),  8000)).wait();
+await (await token.createProperty("Banana Island, Lagos", "NG-LAG", ethers.parseEther("0.12"), 10000)).wait();
+// name, location, price(ETH), totalShares
+);
+  "0x3485a6f68790F9C9cD164E9F377350EFbA691C02"   // your address
+  "RealEstateToken",
+const token = await ethers.getContractAt(

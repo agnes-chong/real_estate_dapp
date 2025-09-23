@@ -1,0 +1,114 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Users\\ROG\\Downloads\\real_estate_dapp\\contracts\\DividendManager.sol": {
+      "lastModificationDate": 1758590767554,
+      "contentHash": "c3bb23d842bf75fe59b31d94d2e0128f",
+      "sourceName": "contracts/DividendManager.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "DividendManager"
+      ]
+    },
+    "C:\\Users\\ROG\\Downloads\\real_estate_dapp\\contracts\\RealEstateToken.sol": {
+      "lastModificationDate": 1758590767554,
+      "contentHash": "e3af94add96e0d8ec6d722bcb35b12af",
+      "sourceName": "contracts/RealEstateToken.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "IDividendManager",
+        "RealEstateToken"
+      ]
+    },
+    "C:\\Users\\ROG\\Downloads\\real_estate_dapp\\contracts\\Registry.sol": {
+      "lastModificationDate": 1758590767554,
+      "contentHash": "251339d7fa76befc132fea85acac35da",
+      "sourceName": "contracts/Registry.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "Registry"
+      ]
+    }
+  }
+}

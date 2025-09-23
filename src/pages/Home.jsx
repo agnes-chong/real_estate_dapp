@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ethers } from "ethers";
 import RealEstateABI from "../../artifacts/contracts/RealEstateToken.sol/RealEstateToken.json";
 import { useWeb3 } from "../web3/Web3Context";
+import { buyShares } from "../web3/tokenActions";
 import "../index.css";
 
 const CONTRACT_ADDRESS = "YOUR_CONTRACT_ADDRESS"; // TODO: replace with deployed address
@@ -63,6 +64,20 @@ export default function Home() {
     }
     return null;
   };
+
+  async function ensureConnected(connectFn) {
+  // if your Web3Context exposes connect(), prefer it
+  if (typeof connectFn === "function") {
+    await connectFn();
+    return;
+  }
+  // fallback: raw MetaMask request
+  if (window.ethereum) {
+    await window.ethereum.request({ method: "eth_requestAccounts" });
+  } else {
+    alert("MetaMask not found");
+  }
+}
 
   // Init / reload whenever header connection changes
   useEffect(() => {
@@ -146,28 +161,30 @@ export default function Home() {
   };
 
   // Buy 1 share example; adjust to your contract ABI if different
-  const buyOneShare = async (prop) => {
-    if (!account) return;
-    try {
-      setBuyingId(prop.id);
-      setStatusMsg(`Submitting buy tx for ${prop.name}…`);
-      const signer = await getSigner();
-      if (!signer) throw new Error("No signer available.");
-      const c = contract || new ethers.Contract(CONTRACT_ADDRESS, RealEstateABI, signer);
-
-      const amount = 1;
-      const valueWei = ethers.utils.parseEther(String(prop.priceEth || 0)).mul(amount);
-      const tx = await c.buyShares(prop.id, amount, { value: valueWei }); // ← change if your ABI differs
-      setStatusMsg("Waiting for confirmation…");
-      await tx.wait();
-      setStatusMsg("Purchase confirmed. 🎉");
-    } catch (e) {
-      console.error(e);
-      setStatusMsg("Buy failed. See console for details.");
-    } finally {
-      setBuyingId(null);
+// replace your current buyOneShare with:
+const buyOneShare = async (prop) => {
+  try {
+    // if not connected, ask the header/Web3Context to connect
+    if (!account) {
+      if (window.ethereum) {
+        await window.ethereum.request({ method: "eth_requestAccounts" });
+      } else {
+        alert("MetaMask not found");
+        return;
+      }
     }
-  };
+    setBuyingId(prop.id);
+    setStatusMsg(`Submitting buy tx for ${prop.name}…`);
+    await buyShares(prop.id, 1, prop.priceEth); // ← real on-chain call
+    setStatusMsg("Purchase confirmed. 🎉");
+  } catch (e) {
+    console.error(e);
+    setStatusMsg("Buy failed: " + (e?.reason || e?.data?.message || e.message || "Unknown error"));
+  } finally {
+    setBuyingId(null);
+  }
+};
+
 
   // IDs for labels
   const idLocation = "search-location";
@@ -393,18 +410,14 @@ export default function Home() {
                       <div className="flex items-center justify-between">
                         <button
                           type="button"
-                          onClick={() => buyOneShare(prop)}
-                          disabled={!canBuy || isBuying}
-                          aria-disabled={!canBuy || isBuying}
+                          onClick={() => buyOneShare(prop)}               // ← still calls same handler
+                          disabled={isBuying}                             // ← only disable while tx pending
+                          aria-disabled={isBuying}
                           className="bg-black text-white py-1.5 px-3 rounded-md text-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black disabled:opacity-60"
-                          aria-label={
-                            canBuy
-                              ? (isBuying ? `Buying one share of ${prop.name}` : `Buy one share of ${prop.name}`)
-                              : "Connect from the header to invest"
-                          }
                         >
-                          {isBuying ? "Processing…" : (canBuy ? "Buy Shares" : "Connect Wallet to Buy")}
+                          {isBuying ? "Processing…" : (account ? "Buy Shares" : "Connect Wallet to Buy")}
                         </button>
+
 
                         <p className="text-[13px] md:text-[14px] font-semibold text-gray-900" aria-label={`Price per share ${formatEth(prop.priceEth ?? 0)}`}>
                           {formatEth(prop.priceEth ?? 0)} <span className="text-gray-500">/ share</span>

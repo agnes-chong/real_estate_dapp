@@ -1,0 +1,12 @@
+{
+  "1337": {
+    "Registry": "0xAb38F89e0986D13EdA26A6413923bC9c8497EC8f",
+    "DividendManager": "0x9B6251e5bd6F3FE3d95FaE45E545B949A23A658b",
+    "RealEstateToken": "0x2aBdce2ec5165A1137888216284f7f3Ae451b212"
+  },
+  "31337": {
+    "Registry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "DividendManager": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "RealEstateToken": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+  }
+}
