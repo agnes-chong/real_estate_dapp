@@ -72,14 +72,16 @@ npm run dev
 ## 📸 Screenshots of DApp UIs
 
 **Home Page**
-
+<img width="536" height="852" alt="Screenshot 2025-09-22 142226" src="https://github.com/user-attachments/assets/204f6c45-67d9-44c2-89df-4bdcc9224156" />
 
 **My Portfolio (owned shares + claim dividends)**
-
-**Developer Trade Tools**
+<img width="1134" height="787" alt="Screenshot 2025-09-23 150444" src="https://github.com/user-attachments/assets/1f86846c-ede7-43b1-b95a-67af10d22d84" />
 
 **All Properties**
+<img width="1165" height="1058" alt="Screenshot 2025-09-22 143131" src="https://github.com/user-attachments/assets/bbc5cb9e-abd4-42e3-a4b1-de9a87ad8990" />
 
+**Developer Trade Tools**
+<img width="1880" height="974" alt="Screenshot 2025-09-23 150836" src="https://github.com/user-attachments/assets/425b6ee6-b652-4372-8e2b-dbcef24cf3b2" />
 
 ## 📜 Smart Contracts
 - **RealEstateToken.sol** – Manages properties, shares, and ownership.
